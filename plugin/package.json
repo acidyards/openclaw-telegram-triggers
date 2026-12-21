@@ -1,0 +1,17 @@
+{
+  "name": "openclaw-telegram-triggers",
+  "version": "0.1.0",
+  "description": "OpenClaw plugin: claim Telegram messages before the model. Durable file inbox for signals and allowlisted slash commands that run local scripts, with zero LLM tokens.",
+  "type": "module",
+  "license": "MIT-0",
+  "main": "./index.js",
+  "files": ["index.js", "src/", "openclaw.plugin.json", "README.md", "LICENSE"],
+  "keywords": ["openclaw", "openclaw-plugin", "telegram", "trigger", "webhook", "automation", "no-llm"],
+  "peerDependencies": { "openclaw": ">=2026.6.1" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.6.1", "minGatewayVersion": ">=2026.6.1" },
+    "build": { "openclawVersion": "2026.6.1" }
+  }
+}

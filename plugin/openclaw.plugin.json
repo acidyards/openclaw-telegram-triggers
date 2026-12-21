@@ -1,0 +1,87 @@
+{
+  "id": "telegram-triggers",
+  "name": "Telegram Triggers",
+  "description": "Claims Telegram messages before the model: durable file inbox for matching posts and allowlisted slash commands that run local scripts. Zero LLM tokens per message.",
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "channel": {
+        "type": "string",
+        "default": "telegram",
+        "description": "Channel provider to watch. Only tested with telegram."
+      },
+      "stateDir": {
+        "type": "string",
+        "description": "Base folder for default inbox folders and the audit log. Default: <workspace>/state/telegram-triggers."
+      },
+      "auditLog": {
+        "type": "string",
+        "description": "JSONL audit log of accepted, denied and failed commands and inbox write errors. Default: <stateDir>/events.jsonl."
+      },
+      "inboxes": {
+        "type": "array",
+        "description": "Messages from these chats that match the regex are written to a folder as JSON envelopes and never reach the model.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["chatIds"],
+          "properties": {
+            "id": { "type": "string", "description": "Rule name, used in envelopes and logs." },
+            "chatIds": {
+              "type": "array",
+              "items": { "type": ["string", "number"] },
+              "minItems": 1,
+              "description": "Telegram chat ids, e.g. \"-1001234567890\"."
+            },
+            "match": { "type": "string", "description": "JavaScript regex. Omit to claim every message from these chats." },
+            "matchFlags": { "type": "string", "description": "Regex flags, e.g. \"i\"." },
+            "dir": { "type": "string", "description": "Inbox folder. Default: <stateDir>/inbox/<id>." },
+            "onWriteError": {
+              "type": "string",
+              "enum": ["drop", "passthrough"],
+              "default": "drop",
+              "description": "If the envelope cannot be written: drop (log only, no model call) or passthrough (let the agent see the message)."
+            }
+          }
+        }
+      },
+      "commands": {
+        "type": "array",
+        "description": "Exact slash commands (no arguments) that start a fixed local process. Message text is never passed to the process.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "chatIds", "argv"],
+          "properties": {
+            "name": { "type": "string", "pattern": "^/?[a-z0-9_]{1,32}$", "description": "Command name, e.g. \"status\" for /status." },
+            "chatIds": { "type": "array", "items": { "type": ["string", "number"] }, "minItems": 1 },
+            "allowSenders": {
+              "type": "array",
+              "items": { "type": ["string", "number"] },
+              "description": "Telegram user ids allowed to run the command."
+            },
+            "allowChannelPosts": {
+              "type": "boolean",
+              "default": false,
+              "description": "Accept the command when posted in a Telegram channel (sender is the channel; only admins can post)."
+            },
+            "argv": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1,
+              "description": "Executable and fixed arguments. Use \"$NODE\" for the Node binary running OpenClaw."
+            },
+            "cwd": { "type": "string", "description": "Working folder. Default: the agent workspace." },
+            "env": { "type": "object", "additionalProperties": { "type": "string" } },
+            "senderArg": { "type": "string", "description": "If set, appends <senderArg> <sender id or \"channel\"> to argv." },
+            "debounceMs": { "type": "number", "minimum": 0, "default": 10000 },
+            "reply": { "type": "string", "description": "Optional text sent back when the command is accepted." },
+            "deniedReply": { "type": "string", "description": "Optional text sent back when the sender is not allowed." }
+          }
+        }
+      }
+    }
+  }
+}

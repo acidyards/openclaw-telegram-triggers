@@ -1,0 +1,6 @@
+node_modules/
+reports/
+state/
+logs/
+*.tmp-*
+.DS_Store

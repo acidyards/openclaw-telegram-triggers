@@ -1,0 +1,48 @@
+// Merge into ~/.openclaw/openclaw.json. Replace every id. Then: openclaw gateway restart
+{
+  channels: {
+    telegram: {
+      // A chat must be listed here, or OpenClaw drops its messages before any plugin hook runs.
+      // requireMention:false needs the bot's privacy mode off (BotFather /setprivacy -> Disable, re-add the bot);
+      // in a Telegram *channel* the bot must be an admin to receive posts.
+      groups: {
+        // Signal source. Posts in a Telegram channel carry no user id, so per-chat sender
+        // allowlists cannot match them: use groupPolicy "open" for that chat only.
+        // Anything the plugin does NOT claim from an open chat reaches the agent, so either
+        // claim everything from it (omit "match") or make sure only trusted bots post there.
+        "-1001111111111": { groupPolicy: "open", requireMention: false },
+        // Reports / control chat where /status etc. are typed. In a group, restrict senders
+        // with allowFrom (user ids). In a channel, only admins can post anyway.
+        "-1002222222222": { requireMention: false, allowFrom: ["123456789"] },
+      },
+    },
+  },
+  plugins: {
+    entries: {
+      "telegram-triggers": {
+        enabled: true,
+        config: {
+          inboxes: [
+            {
+              id: "signals",
+              chatIds: ["-1001111111111"],
+              match: "https?://example\\.com/\\S+", // only messages with a link are claimed
+              matchFlags: "i",
+              dir: "pipeline/state/telegram-triggers/inbox/signals", // relative to the workspace
+            },
+          ],
+          commands: [
+            {
+              name: "status",
+              chatIds: ["-1002222222222"],
+              allowSenders: ["123456789"], // Telegram user ids
+              allowChannelPosts: true, // if the control chat is a channel
+              argv: ["$NODE", "pipeline/scripts/status.mjs", "--send"],
+              debounceMs: 10000,
+            },
+          ],
+        },
+      },
+    },
+  },
+}

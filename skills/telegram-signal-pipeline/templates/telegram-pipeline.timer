@@ -1,0 +1,12 @@
+# ~/.config/systemd/user/telegram-pipeline.timer
+# systemctl --user daemon-reload && systemctl --user enable --now telegram-pipeline.timer
+[Unit]
+Description=Run the Telegram pipeline every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

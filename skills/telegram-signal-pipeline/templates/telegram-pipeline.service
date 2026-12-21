@@ -1,0 +1,9 @@
+# ~/.config/systemd/user/telegram-pipeline.service
+[Unit]
+Description=Telegram pipeline tick (no LLM)
+
+[Service]
+Type=oneshot
+Environment=PIPELINE_DIR=%h/.openclaw/workspace/pipeline
+Environment=OPENCLAW_BIN=%h/.local/bin/openclaw
+ExecStart=/bin/bash %h/.openclaw/workspace/pipeline/scripts/tick.sh
