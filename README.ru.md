@@ -1,4 +1,4 @@
-# openclaw-telegram-triggers (по-русски)
+# openclaw-telegram-triggers
 
 **Запуск автоматизаций по сообщениям из Telegram в OpenClaw без единого токена LLM на сообщение.**
 
