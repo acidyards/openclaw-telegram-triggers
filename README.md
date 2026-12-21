@@ -1,5 +1,7 @@
 # openclaw-telegram-triggers
 
+[Русская версия](README.ru.md)
+
 **Trigger automations from Telegram messages in OpenClaw without spending a single LLM token per message.**
 
 By default, every Telegram message that reaches OpenClaw starts an agent turn. That is fine for chatting. It is wasteful when a channel posts machine-readable signals, alerts or orders and all you want is to run a script for each one. At a few hundred posts a day, the "just forward it to the agent" approach costs real money, adds seconds of latency and sometimes misreads the message.

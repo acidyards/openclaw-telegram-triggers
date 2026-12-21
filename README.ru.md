@@ -1,5 +1,7 @@
 # openclaw-telegram-triggers
 
+[English version](README.md)
+
 **Запуск автоматизаций по сообщениям из Telegram в OpenClaw без единого токена LLM на сообщение.**
 
 Обычно каждое сообщение из Telegram запускает в OpenClaw ход агента. Для общения это нормально. Но когда канал публикует машиночитаемые сигналы, алерты или заявки, а нужно просто запустить скрипт, такой подход дорог, медленный и иногда ошибается при чтении текста.
@@ -36,6 +38,14 @@
 - Сообщение попадает в инбокс хотя бы один раз, а в очередь ровно один раз. Очередь сохраняется раньше, чем файлы переносятся в архив.
 - Каждый отчёт отправляется один раз: квитанция пишется только после того, как получен `messageId`.
 - Текст сообщения никогда не передаётся в запускаемый процесс.
+
+## Другие инструменты для OpenClaw
+
+- [openclaw-telegram-triggers](https://github.com/acidyards/openclaw-telegram-triggers): запуск скриптов по сообщениям Telegram-канала и slash-командам без токенов LLM
+- [openclaw-browser-maintenance](https://github.com/acidyards/openclaw-browser-maintenance): плановый перезапуск и очистка браузера OpenClaw без срыва задач
+- [openclaw-risk-governor](https://github.com/acidyards/openclaw-risk-governor): дневной и недельный лимиты убытка и kill-switch для торговых агентов и агентов ставок
+- [openclaw-token-audit](https://github.com/acidyards/openclaw-token-audit): ищет, на что агент тратит токены, когда простаивает
+- [openclaw-mac-mini-server](https://github.com/acidyards/openclaw-mac-mini-server): проверка Mac, на котором OpenClaw работает круглосуточно
 
 ## Лицензия
 
